@@ -1,10 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using BankApiDotnet.Data;
+using BankApiDotnet.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
